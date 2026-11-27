@@ -417,6 +417,28 @@
                 {{-- Manage Account --}}
                 {{-- Student Attendance --}}
 
+                {{-- Teachers Discussion --}}
+@if(Qs::userIsTeamSAT())
+
+    <li class="nav-item">
+
+        <a
+            href="{{ route('discussion.index') }}"
+            class="nav-link {{ Route::is('discussion.*') ? 'active' : '' }}"
+        >
+
+            <i class="icon-bubbles4"></i>
+
+            <span>
+                Discussion des enseignants
+            </span>
+
+        </a>
+
+    </li>
+
+@endif
+
                 <li class="nav-item">
                     <a href="{{ route('my_account') }}"
                         class="nav-link {{ in_array(Route::currentRouteName(), ['my_account']) ? 'active' : '' }}"><i

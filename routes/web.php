@@ -177,6 +177,45 @@ Route::group(['middleware' => 'auth'], function () {
     |--------------------------------------------------------------------------
     */
 
+
+    /*
+|--------------------------------------------------------------------------
+| Teachers Discussion
+|--------------------------------------------------------------------------
+*/
+
+    Route::group([
+        'prefix' => 'discussion',
+        'middleware' => 'teamSAT'
+    ], function () {
+
+        Route::get('attachment/{fileId}/preview', [
+            'as' => 'discussion.attachment.preview',
+            'uses' => 'DiscussionController@previewAttachment'
+        ]);
+
+        Route::get('attachment/{fileId}/download', [
+            'as' => 'discussion.attachment.download',
+            'uses' => 'DiscussionController@downloadAttachment'
+        ]);
+
+        Route::get('/', 'DiscussionController@index')
+            ->name('discussion.index');
+
+        Route::post('/post', 'DiscussionController@store')
+            ->name('discussion.store');
+
+        Route::post('/reply/{postId}', 'DiscussionController@reply')
+            ->name('discussion.reply');
+
+        Route::delete('/post/{id}', 'DiscussionController@destroy')
+            ->name('discussion.destroy');
+
+        Route::delete('/reply/{replyId}', 'DiscussionController@destroyReply')
+            ->name('discussion.reply.destroy');
+    });
+
+
     Route::get(
         '/',
         'HomeController@dashboard'
