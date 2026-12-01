@@ -419,14 +419,14 @@
 
 
 {{-- Private Courses --}}
-@if(in_array(Qs::getUserType(), [
+{{-- @if(in_array(Qs::getUserType(), [
     'admin',
     'super_admin',
     'accountant',
     'teacher',
     'student',
     'parent'
-]))
+])) --}}
 
     {{-- <li class="nav-item">
         <a
@@ -438,17 +438,17 @@
         </a>
     </li> --}}
 
-@endif
+{{-- @endif --}}
 
 
                 {{-- Teachers Discussion --}}
 {{-- School Communication --}}
 
 
-@if(
+{{-- @if(
     Qs::userIsTeamSAT() ||
     in_array(Qs::getUserType(), ['student', 'parent'])
-)
+) --}}
 
     {{-- <li class="nav-item">
 
@@ -465,7 +465,7 @@
 
     </li> --}}
 
-@endif
+{{-- @endif --}}
 
                 <li class="nav-item">
                     <a href="{{ route('my_account') }}"
