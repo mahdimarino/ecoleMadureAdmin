@@ -450,7 +450,7 @@
     in_array(Qs::getUserType(), ['student', 'parent'])
 )
 
-    <li class="nav-item">
+    {{-- <li class="nav-item">
 
         <a
             href="{{ route('discussion.index') }}"
@@ -463,7 +463,7 @@
 
         </a>
 
-    </li>
+    </li> --}}
 
 @endif
 
