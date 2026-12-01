@@ -445,12 +445,12 @@
 {{-- School Communication --}}
 
 
-{{-- @if(
+@if(
     Qs::userIsTeamSAT() ||
     in_array(Qs::getUserType(), ['student', 'parent'])
-) --}}
+)
 
-    {{-- <li class="nav-item">
+    <li class="nav-item">
 
         <a
             href="{{ route('discussion.index') }}"
@@ -463,9 +463,9 @@
 
         </a>
 
-    </li> --}}
+    </li>
 
-{{-- @endif --}}
+@endif
 
                 <li class="nav-item">
                     <a href="{{ route('my_account') }}"
