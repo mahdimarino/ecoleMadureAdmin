@@ -69,6 +69,10 @@ class DiscussionController extends Controller
 
     public function store(Request $request)
     {
+
+        if (!$this->canWrite()) {
+            abort(403);
+        }
         $request->validate([
             'title' => 'nullable|string|max:255',
             'content' => 'required|string|max:5000',
@@ -91,6 +95,7 @@ class DiscussionController extends Controller
         ]);
 
         $this->saveAttachments($request, $post, 'post');
+        
 
         return redirect()
             ->route('discussion.index')
@@ -99,6 +104,10 @@ class DiscussionController extends Controller
 
     public function reply(Request $request, $postId)
     {
+        if (!$this->canWrite()) {
+            abort(403);
+        }
+
         $request->validate([
             'content' => 'required|string|max:3000',
         ]);
@@ -120,9 +129,12 @@ class DiscussionController extends Controller
             ->with('flash_success', 'Réponse envoyée avec succès.');
     }
 
-    public function destroy($id)
+    public function destroy($discussionPostId)
     {
-        $post = DiscussionPost::findOrFail($id);
+        if (!$this->canWrite()) {
+            abort(403);
+        }
+        $post = DiscussionPost::findOrFail($discussionPostId);
 
         $isOwner = $post->user_id == Auth::id();
 
@@ -151,6 +163,9 @@ class DiscussionController extends Controller
 
     public function destroyReply($replyId)
     {
+        if (!$this->canWrite()) {
+            abort(403);
+        }
         $reply = DiscussionReply::findOrFail($replyId);
 
         $isOwner = $reply->user_id == Auth::id();
@@ -196,6 +211,15 @@ class DiscussionController extends Controller
             $attachment->file_path,
             $attachment->original_name
         );
+    }
+
+    private function canWrite()
+    {
+        return in_array(Auth::user()->user_type, [
+            'admin',
+            'super_admin',
+            'teacher'
+        ]);
     }
 
    

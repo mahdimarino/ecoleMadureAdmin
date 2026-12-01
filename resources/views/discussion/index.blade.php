@@ -3,6 +3,13 @@
 @section('page_title', 'Discussion des enseignants')
 
 @section('content')
+@php
+    $canWrite = in_array(Auth::user()->user_type, [
+        'admin',
+        'super_admin',
+        'teacher'
+    ]);
+@endphp
 
     <style>
         .discussion-header {
@@ -319,7 +326,7 @@
                     </ul>
                 </div>
             @endif
-
+@if($canWrite)
             {{-- Create post --}}
             <div class="card discussion-compose mb-4">
                 <div class="card-header bg-white border-0 pt-3 pb-0">
@@ -385,7 +392,7 @@
                     </form>
                 </div>
             </div>
-
+@endif
             {{-- Discussion feed --}}
             @forelse($posts as $post)
 
@@ -482,13 +489,14 @@
         {{ $post->replies_count }}
         {{ $post->replies_count == 1 ? 'réponse' : 'réponses' }}
     </span>
-
+@if($canWrite)
     <button type="button"
         class="discussion-reply-toggle"
         onclick="toggleReplyForm(this)">
         <i class="icon-pencil mr-1"></i>
         Écrire une réponse
     </button>
+    @endif
 </div>
 
                         {{-- Existing replies --}}
@@ -514,7 +522,7 @@
                                                             {{ ucfirst(str_replace('_', ' ', $reply->user->user_type)) }}
                                                         </span>
                                                     </div>
-
+@if($canWrite)
                                                     @if ($reply->user_id == Auth::id() || Qs::userIsTeamSA())
                                                         <form
                                                             action="{{ route('discussion.reply.destroy', ['replyId' => $reply->id]) }}"
@@ -530,6 +538,7 @@
                                                             </button>
                                                         </form>
                                                     @endif
+@endif
                                                 </div>
 
                                                 <div class="discussion-reply-content">

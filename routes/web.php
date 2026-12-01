@@ -186,8 +186,12 @@ Route::group(['middleware' => 'auth'], function () {
 
     Route::group([
         'prefix' => 'discussion',
-        'middleware' => 'teamSAT'
+        'middleware' => 'auth'
     ], function () {
+
+        // Everyone authenticated can read posts and attachments
+        Route::get('/', 'DiscussionController@index')
+            ->name('discussion.index');
 
         Route::get('attachment/{fileId}/preview', [
             'as' => 'discussion.attachment.preview',
@@ -199,20 +203,21 @@ Route::group(['middleware' => 'auth'], function () {
             'uses' => 'DiscussionController@downloadAttachment'
         ]);
 
-        Route::get('/', 'DiscussionController@index')
-            ->name('discussion.index');
+        // Only teachers and administrators can publish and reply
+        Route::group(['middleware' => 'teamSAT'], function () {
 
-        Route::post('/post', 'DiscussionController@store')
-            ->name('discussion.store');
+            Route::post('/post', 'DiscussionController@store')
+                ->name('discussion.store');
 
-        Route::post('/reply/{postId}', 'DiscussionController@reply')
-            ->name('discussion.reply');
+            Route::post('/reply/{postId}', 'DiscussionController@reply')
+                ->name('discussion.reply');
 
-        Route::delete('/post/{id}', 'DiscussionController@destroy')
-            ->name('discussion.destroy');
+            Route::delete('/post/{discussionPostId}', 'DiscussionController@destroy')
+                ->name('discussion.destroy');
 
-        Route::delete('/reply/{replyId}', 'DiscussionController@destroyReply')
-            ->name('discussion.reply.destroy');
+            Route::delete('/reply/{replyId}', 'DiscussionController@destroyReply')
+                ->name('discussion.reply.destroy');
+        });
     });
 
 
@@ -230,6 +235,55 @@ Route::group(['middleware' => 'auth'], function () {
         '/dashboard',
         'HomeController@dashboard'
     )->name('dashboard');
+
+
+
+    /*
+|--------------------------------------------------------------------------
+| Private Courses - Cours particuliers
+|--------------------------------------------------------------------------
+*/
+    Route::group([
+        'prefix' => 'private-courses',
+        'middleware' => 'auth'
+    ], function () {
+
+        Route::get('/', [
+            'uses' => '\App\Http\Controllers\PrivateCourseController@index',
+            'as' => 'private-courses.index'
+        ]);
+
+        Route::get('/create', [
+            'uses' => '\App\Http\Controllers\PrivateCourseController@create',
+            'as' => 'private-courses.create'
+        ]);
+
+        Route::post('/', [
+            'uses' => '\App\Http\Controllers\PrivateCourseController@store',
+            'as' => 'private-courses.store'
+        ]);
+
+        Route::get('/{privateCourseId}', [
+            'uses' => '\App\Http\Controllers\PrivateCourseController@show',
+            'as' => 'private-courses.show'
+        ])->where('privateCourseId', '[0-9]+');
+
+        Route::post('/{privateCourseId}/sessions', [
+            'uses' => '\App\Http\Controllers\PrivateCourseController@storeSession',
+            'as' => 'private-courses.sessions.store'
+        ])->where('privateCourseId', '[0-9]+');
+
+        Route::put('/sessions/{sessionId}', [
+            'uses' => '\App\Http\Controllers\PrivateCourseController@updateSession',
+            'as' => 'private-courses.sessions.update'
+        ])->where('sessionId', '[0-9]+');
+
+        Route::post('/{privateCourseId}/payments', [
+            'uses' => '\App\Http\Controllers\PrivateCourseController@storePayment',
+            'as' => 'private-courses.payments.store'
+        ])->where('privateCourseId', '[0-9]+');
+    });
+
 
 
     /*

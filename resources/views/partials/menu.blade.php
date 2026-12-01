@@ -417,8 +417,38 @@
                 {{-- Manage Account --}}
                 {{-- Student Attendance --}}
 
+
+{{-- Private Courses --}}
+@if(in_array(Qs::getUserType(), [
+    'admin',
+    'super_admin',
+    'accountant',
+    'teacher',
+    'student',
+    'parent'
+]))
+
+    {{-- <li class="nav-item">
+        <a
+            href="{{ route('private-courses.index') }}"
+            class="nav-link {{ Route::is('private-courses.*') ? 'active' : '' }}"
+        >
+            <i class="icon-book"></i>
+            <span>Cours particuliers</span>
+        </a>
+    </li> --}}
+
+@endif
+
+
                 {{-- Teachers Discussion --}}
-@if(Qs::userIsTeamSAT())
+{{-- School Communication --}}
+
+
+@if(
+    Qs::userIsTeamSAT() ||
+    in_array(Qs::getUserType(), ['student', 'parent'])
+)
 
     <li class="nav-item">
 
@@ -429,9 +459,7 @@
 
             <i class="icon-bubbles4"></i>
 
-            <span>
-                Discussion des enseignants
-            </span>
+            <span>Communication scolaire</span>
 
         </a>
 
