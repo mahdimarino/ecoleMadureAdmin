@@ -183,13 +183,13 @@
 
                         <ul class="nav nav-group-sub" data-submenu-title="Gérer les étudiants">
                             {{-- Admit Student --}}
-                            @if (Qs::userIsTeamSA())
+                            {{-- @if (Qs::userIsTeamSA())
                                 <li class="nav-item">
                                     <a href="{{ route('students.create') }}"
                                         class="nav-link {{ Route::is('students.create') ? 'active' : '' }}">Admettre
                                         un étudiant</a>
                                 </li>
-                            @endif
+                            @endif --}}
 
                             {{-- Student Information --}}
                             <li
