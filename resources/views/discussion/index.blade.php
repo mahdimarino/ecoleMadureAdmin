@@ -294,10 +294,10 @@
                     <div>
                         <h4 class="font-weight-semibold mb-1">
                             <i class="icon-comments mr-2 text-primary"></i>
-                            Discussion des enseignants
+                             Communication scolaire
                         </h4>
                         <p class="text-muted mb-0" style="font-size:13px;">
-                            Espace privé de communication entre l'administration et les enseignants.
+                            Retrouvez ici les dernières annonces, actualités et communications officielles de l'administration scolaire.
                         </p>
                     </div>
 

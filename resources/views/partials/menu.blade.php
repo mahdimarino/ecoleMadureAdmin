@@ -419,16 +419,16 @@
 
 
 {{-- Private Courses --}}
-{{-- @if(in_array(Qs::getUserType(), [
+@if(in_array(Qs::getUserType(), [
     'admin',
     'super_admin',
     'accountant',
     'teacher',
     'student',
     'parent'
-])) --}}
+]))
 
-    {{-- <li class="nav-item">
+    <li class="nav-item">
         <a
             href="{{ route('private-courses.index') }}"
             class="nav-link {{ Route::is('private-courses.*') ? 'active' : '' }}"
@@ -436,9 +436,9 @@
             <i class="icon-book"></i>
             <span>Cours particuliers</span>
         </a>
-    </li> --}}
+    </li> 
 
-{{-- @endif --}}
+@endif
 
 
                 {{-- Teachers Discussion --}}
