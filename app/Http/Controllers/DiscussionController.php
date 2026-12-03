@@ -224,6 +224,24 @@ class DiscussionController extends Controller
             'teacher'
         ]);
     }
+    private function sanitizeUploadFilename($filename)
+    {
+        $extension = pathinfo($filename, PATHINFO_EXTENSION);
+        $name = pathinfo($filename, PATHINFO_FILENAME);
 
+        $name = Str::ascii($name);
+
+        $name = preg_replace('/[^A-Za-z0-9_-]+/', '_', $name);
+        $name = preg_replace('/_+/', '_', $name);
+        $name = trim($name, '_-');
+
+        if ($name === '') {
+            $name = 'file';
+        }
+
+        $extension = preg_replace('/[^A-Za-z0-9]/', '', $extension);
+
+        return $name . ($extension ? '.' . strtolower($extension) : '');
+    }
    
 }
