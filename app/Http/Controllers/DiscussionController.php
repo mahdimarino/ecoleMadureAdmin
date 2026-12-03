@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Str;
 use App\DiscussionPost;
 use App\DiscussionReply;
 use App\DiscussionAttachment;
@@ -45,7 +46,9 @@ class DiscussionController extends Controller
                 'reply_id' => $type === 'reply' ? $parent->id : null,
                 'user_id' => Auth::id(),
                 'file_path' => $path,
-                'original_name' => $file->getClientOriginalName(),
+                'original_name' => $this->sanitizeUploadFilename(
+                    $file->getClientOriginalName()
+                ),
                 'mime_type' => $file->getMimeType(),
                 'file_size' => $file->getSize(),
             ]);
