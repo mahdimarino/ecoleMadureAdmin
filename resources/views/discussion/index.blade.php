@@ -724,5 +724,37 @@
     }
 }
     </script>
+    <script>
+document.addEventListener('change', function (event) {
+    const input = event.target;
+
+    if (!input.matches('.discussion-file-input')) return;
+
+    const dataTransfer = new DataTransfer();
+
+    Array.from(input.files).forEach(file => {
+        const dot = file.name.lastIndexOf('.');
+        const extension = dot > 0 ? file.name.slice(dot).toLowerCase() : '';
+        let filename = dot > 0 ? file.name.slice(0, dot) : file.name;
+
+        filename = filename
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^A-Za-z0-9_-]+/g, '_')
+            .replace(/_+/g, '_')
+            .replace(/^[_-]+|[_-]+$/g, '');
+
+        if (!filename) filename = 'file';
+
+        dataTransfer.items.add(new File(
+            [file],
+            filename + extension,
+            { type: file.type, lastModified: file.lastModified }
+        ));
+    });
+
+    input.files = dataTransfer.files;
+});
+</script>
 
 @endsection
