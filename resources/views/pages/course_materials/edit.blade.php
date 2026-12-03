@@ -141,5 +141,46 @@
     </div>
 
 </div>
+<script>
+    function sanitizeUploadInput(input) {
+    if (!input || !input.files.length) return;
+
+    const transfer = new DataTransfer();
+
+    Array.from(input.files).forEach(file => {
+        const normalized = file.name.normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+
+        const dot = normalized.lastIndexOf('.');
+        const extension = dot > 0
+            ? normalized.substring(dot).replace(/[^A-Za-z0-9.]/g, '')
+            : '';
+
+        let filename = dot > 0
+            ? normalized.substring(0, dot)
+            : normalized;
+
+        filename = filename
+            .replace(/[^A-Za-z0-9_-]+/g, '_')
+            .replace(/_+/g, '_')
+            .replace(/^[_-]+|[_-]+$/g, '');
+
+        if (!filename) filename = 'file';
+
+        const safeFile = new File(
+            [file],
+            filename + extension.toLowerCase(),
+            {
+                type: file.type,
+                lastModified: file.lastModified
+            }
+        );
+
+        transfer.items.add(safeFile);
+    });
+
+    input.files = transfer.files;
+}
+</script>
 
 @endsection

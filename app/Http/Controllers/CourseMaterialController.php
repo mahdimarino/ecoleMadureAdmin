@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Str;
 use App\Helpers\Qs;
 use App\Models\CourseMaterial;
 use App\Models\MyClass;
@@ -88,7 +89,9 @@ class CourseMaterialController extends Controller
 
         $file = $request->file('file');
 
-        $originalName = $file->getClientOriginalName();
+        $originalName = $this->sanitizeUploadFilename(
+            $file->getClientOriginalName()
+        );
 
         $path = $file->store(
             'course_materials/' . $teacher->id,
@@ -214,7 +217,9 @@ class CourseMaterialController extends Controller
                 'local'
             );
 
-            $data['file_name'] = $file->getClientOriginalName();
+            $data['file_name'] = $this->sanitizeUploadFilename(
+                $file->getClientOriginalName()
+            );
             $data['file_path'] = $path;
             $data['file_type'] = $file->getClientMimeType();
             $data['file_size'] = $file->getSize();
@@ -394,5 +399,23 @@ class CourseMaterialController extends Controller
             $material->file_path,
             $material->file_name
         );
+    }
+
+    private function sanitizeUploadFilename($filename)
+    {
+        $extension = pathinfo($filename, PATHINFO_EXTENSION);
+        $name = pathinfo($filename, PATHINFO_FILENAME);
+
+        $name = Str::ascii($name);
+        $name = preg_replace('/[^A-Za-z0-9_-]+/', '_', $name);
+        $name = trim(preg_replace('/_+/', '_', $name), '_-');
+
+        if ($name === '') {
+            $name = 'file';
+        }
+
+        $extension = preg_replace('/[^A-Za-z0-9]/', '', $extension);
+
+        return $name . ($extension ? '.' . strtolower($extension) : '');
     }
 }
