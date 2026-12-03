@@ -147,45 +147,46 @@ document.getElementById('materialForm').addEventListener('submit', function () {
 });
 </script>
 <script>
-    function sanitizeUploadInput(input) {
-    if (!input || !input.files.length) return;
+document.addEventListener('DOMContentLoaded', function () {
+    const fileInput = document.querySelector('input[type="file"][name="file"]');
 
-    const transfer = new DataTransfer();
+    if (!fileInput) {
+        console.error('Course file input not found');
+        return;
+    }
 
-    Array.from(input.files).forEach(file => {
-        const normalized = file.name.normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '');
+    fileInput.addEventListener('change', function () {
+        const dataTransfer = new DataTransfer();
 
-        const dot = normalized.lastIndexOf('.');
-        const extension = dot > 0
-            ? normalized.substring(dot).replace(/[^A-Za-z0-9.]/g, '')
-            : '';
+        Array.from(this.files).forEach(file => {
+            const dot = file.name.lastIndexOf('.');
+            const extension = dot > 0 ? file.name.slice(dot).toLowerCase() : '';
+            let filename = dot > 0 ? file.name.slice(0, dot) : file.name;
 
-        let filename = dot > 0
-            ? normalized.substring(0, dot)
-            : normalized;
+            filename = filename
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^A-Za-z0-9_-]+/g, '_')
+                .replace(/_+/g, '_')
+                .replace(/^[_-]+|[_-]+$/g, '');
 
-        filename = filename
-            .replace(/[^A-Za-z0-9_-]+/g, '_')
-            .replace(/_+/g, '_')
-            .replace(/^[_-]+|[_-]+$/g, '');
+            if (!filename) filename = 'file';
 
-        if (!filename) filename = 'file';
+            dataTransfer.items.add(new File(
+                [file],
+                filename + extension,
+                {
+                    type: file.type,
+                    lastModified: file.lastModified
+                }
+            ));
+        });
 
-        const safeFile = new File(
-            [file],
-            filename + extension.toLowerCase(),
-            {
-                type: file.type,
-                lastModified: file.lastModified
-            }
-        );
+        this.files = dataTransfer.files;
 
-        transfer.items.add(safeFile);
+        console.log('Sanitized filename:', this.files[0]?.name);
     });
-
-    input.files = transfer.files;
-}
+});
 </script>
 
 @endsection
