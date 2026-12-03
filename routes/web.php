@@ -282,6 +282,11 @@ Route::group(['middleware' => 'auth'], function () {
             'uses' => '\App\Http\Controllers\PrivateCourseController@storePayment',
             'as' => 'private-courses.payments.store'
         ])->where('privateCourseId', '[0-9]+');
+
+        Route::delete('/{privateCourseId}', [
+            'uses' => '\App\Http\Controllers\PrivateCourseController@destroy',
+            'as' => 'private-courses.destroy'
+        ])->where('privateCourseId', '[0-9]+');
     });
 
 

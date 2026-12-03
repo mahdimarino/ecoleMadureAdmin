@@ -33,6 +33,7 @@
                         <th>Tarification</th>
                         <th>Statut</th>
                         <th class="text-center">Détails</th>
+                        <th class="text-center">Actions</th>
                     </tr>
                 </thead>
 
@@ -71,10 +72,21 @@
                                     Voir les détails
                                 </a>
                             </td>
+                            <td class="text-center">
+                                @if(in_array(Auth::user()->user_type, ['admin', 'super_admin', 'accountant', 'teacher']))
+                                    <form action="{{ route('private-courses.destroy', $course->id) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce cours particulier ?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            Supprimer
+                                        </button>
+                                    </form>
+                                @endif
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center">
+                            <td colspan="7" class="text-center">
                                 Aucun cours particulier trouvé.
                             </td>
                         </tr>

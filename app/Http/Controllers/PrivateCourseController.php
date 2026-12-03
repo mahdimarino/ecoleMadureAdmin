@@ -279,4 +279,16 @@ class PrivateCourseController extends Controller
             'Paiement enregistré avec succès.'
         );
     }
+
+    public function destroy($privateCourseId)
+    {
+        abort_unless($this->canManageCourses(), 403);
+
+        $course = PrivateCourse::findOrFail($privateCourseId);
+        $course->delete();
+
+        return redirect()
+            ->route('private-courses.index')
+            ->with('flash_success', 'Cours particulier supprimé avec succès.');
+    }
 }
